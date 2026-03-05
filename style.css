@@ -1,0 +1,237 @@
+/* Reset básico: tira as margens e espaçamentos padrão do navegador */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Estilo do corpo da página */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fonte mais bonita e moderna */
+    line-height: 1.6; /* Espaço entre as linhas */
+    color: #333; /* Cor do texto (cinza escuro) */
+    background-color: #f4f4f4; /* Cor de fundo geral (bem clarinho) */
+}
+
+/* Container: ajuda a centralizar o conteúdo e dar uma largura máxima */
+.container {
+    max-width: 1100px; /* Não deixa o conteúdo ficar muito largo em telas grandes */
+    margin: 0 auto; /* Centraliza na horizontal */
+    padding: 0 20px; /* Dá um espaçamento nas laterais quando a tela for pequena */
+}
+
+/* CABEÇALHO (MENU) */
+header {
+    background-color: #2E7D32; /* Verde escuro */
+    color: white;
+    padding: 1rem 0; /* Espaçamento interno */
+    position: sticky; /* Faz o menu grudar no topo quando rolar a página */
+    top: 0;
+    z-index: 100; /* Garante que o menu fique por cima de outros elementos */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2); /* Sombra leve no menu */
+}
+
+header .container {
+    display: flex; /* Ativa o flexbox para alinhar o logo e o menu */
+    justify-content: space-between; /* Joga o logo pra esquerda e o menu pra direita */
+    align-items: center; /* Alinha verticalmente */
+    flex-wrap: wrap; /* Se não tiver espaço, o menu quebra pra linha de baixo */
+}
+
+.logo h1 {
+    font-size: 1.5rem; /* Tamanho da fonte */
+    font-weight: bold;
+}
+
+/* Lista do menu */
+nav ul {
+    display: flex; /* Deixa os itens da lista um ao lado do outro */
+    list-style: none; /* Tira as bolinhas da lista */
+    gap: 20px; /* Dá um espaço entre os itens */
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none; /* Tira o sublinhado */
+    font-weight: 500;
+    padding: 5px 10px;
+    transition: background-color 0.3s ease; /* Efeito suave ao passar o mouse */
+    border-radius: 5px;
+}
+
+nav ul li a:hover {
+    background-color: #FBC02D; /* Amarelo */
+    color: #2E7D32; /* Texto fica verde quando passa o mouse */
+}
+
+/* SEÇÕES */
+.section-capa {
+    background-color: #2E7D32; /* Verde */
+    color: white;
+    text-align: center;
+    padding: 100px 0; /* Espaçamento grande em cima e embaixo */
+}
+
+.section-capa h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: #FBC02D; /* Título amarelo */
+}
+
+.section-content {
+    padding: 60px 0; /* Espaçamento padrão das seções */
+}
+
+.section-content h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    color: #2E7D32; /* Verde escuro */
+    font-size: 2rem;
+    border-bottom: 3px solid #FBC02D; /* Linha amarela embaixo do título */
+    display: inline-block; /* Faz a borda ficar só do tamanho do texto */
+    padding-bottom: 10px;
+}
+
+/* Classe auxiliar para fundo amarelo claro */
+.bg-amarelo {
+    background-color: #FFF9C4; /* Amarelo bem clarinho */
+}
+
+/* GRADE DE CARDS (para as seções de 3 itens) */
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Cria 3 colunas de tamanhos iguais */
+    gap: 30px; /* Espaço entre os cards */
+    margin-top: 30px;
+}
+
+/* Estilo dos cards */
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    border-top: 5px solid #FBC02D; /* Detalhe amarelo em cima */
+    transition: transform 0.3s ease; /* Efeito de leve levantada */
+}
+
+.card:hover {
+    transform: translateY(-10px); /* Levanta o card quando passa o mouse */
+}
+
+.card h3 {
+    color: #2E7D32;
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+}
+
+/* ÁREA DE CURIOSIDADES (INTERAÇÃO JS) */
+.curiosity-box {
+    text-align: center;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 600px;
+    margin: 30px auto;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+#curiosityButton {
+    background-color: #2E7D32;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    cursor: pointer; /* Muda o cursor para mãozinha */
+    transition: background-color 0.3s ease;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+#curiosityButton:hover {
+    background-color: #FBC02D; /* Fica amarelo */
+    color: #2E7D32; /* Texto fica verde */
+}
+
+#curiosityText {
+    font-size: 1.2rem;
+    font-style: italic;
+    color: #555;
+    background-color: #f9f9f9;
+    padding: 15px;
+    border-radius: 5px;
+    border-left: 5px solid #2E7D32;
+}
+
+/* RODAPÉ */
+footer {
+    background-color: #2E7D32;
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 40px;
+}
+
+/* ========================================= */
+/* DESIGN RESPONSIVO (para celulares e tablets) */
+/* ========================================= */
+
+/* Para tablets (telas com largura até 768px) */
+@media (max-width: 768px) {
+    .logo h1 {
+        font-size: 1.2rem;
+    }
+
+    nav ul {
+        gap: 10px;
+    }
+
+    nav ul li a {
+        font-size: 0.9rem;
+        padding: 5px;
+    }
+
+    .section-capa h2 {
+        font-size: 2rem;
+    }
+
+    .grid-3 {
+        grid-template-columns: repeat(2, 1fr); /* Em vez de 3 colunas, vira 2 colunas */
+    }
+}
+
+/* Para celulares (telas com largura até 480px) */
+@media (max-width: 480px) {
+    header .container {
+        flex-direction: column; /* Logo e menu um embaixo do outro */
+        text-align: center;
+    }
+
+    nav ul {
+        margin-top: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .section-capa {
+        padding: 60px 0;
+    }
+
+    .section-capa h2 {
+        font-size: 1.6rem;
+    }
+
+    .grid-3 {
+        grid-template-columns: 1fr; /* Em vez de 3 colunas, vira 1 coluna (um item em cima do outro) */
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    #curiosityButton {
+        padding: 10px 20px;
+        font-size: 1rem;
+    }
+}
